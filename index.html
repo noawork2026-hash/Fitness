@@ -1,0 +1,737 @@
+
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<meta name="robots" content="noindex,nofollow">
+<title>Fitness with Purpose</title>
+<style>
+
+:root{--pink:#ed9bc7;--pink2:#e77db8;--bg:#090909;--panel:#151515;--panel2:#1d1d1d;--muted:#a5a5a5;--line:#292929;--white:#f7f5f6;--green:#9ad7b0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{width:min(100%,1100px);margin:auto;padding:20px 20px 105px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:5px 0 22px}.logo{width:175px;max-width:45%;height:auto;object-fit:contain}
+.header-actions{display:flex;gap:8px;align-items:center}.lang{background:#1b1b1b;color:var(--white);border:1px solid var(--line);border-radius:10px;padding:9px}
+.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--pink);font-weight:800}.welcome{margin:0 0 22px}h1{font-size:clamp(25px,5vw,34px);margin:8px 0;letter-spacing:-.7px}h2{font-size:19px;margin:0 0 8px}h3{font-size:15px;margin:0}.subtitle,.muted{color:var(--muted);font-size:13px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card,.panel,.metric{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}.metric strong{display:block;font-size:27px;margin:9px 0}.metric span{font-size:11px;color:var(--muted)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 12px}.btn{border:1px solid var(--line);background:#242024;color:var(--white);padding:10px 13px;border-radius:10px;font-size:12px;font-weight:700}.btn.primary{background:var(--pink);color:#1a1017;border-color:var(--pink)}.btn.ghost{background:transparent}.btn.danger{color:#ff9b9b}.btn.small{padding:7px 10px;font-size:11px}
+.stack{display:grid;gap:11px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.tag{display:inline-block;color:var(--pink);background:#352332;padding:5px 8px;border-radius:20px;font-size:10px}
+.nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}.nav button{white-space:nowrap;border:1px solid var(--line);background:#141414;color:#aaa;border-radius:10px;padding:10px 12px;font-size:11px}.nav button.active{background:#2b1d28;color:var(--pink);border-color:#68425b}
+.view{display:none}.view.active{display:block}.client-tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(13,13,13,.97);border-top:1px solid var(--line);padding:9px 10px max(10px,env(safe-area-inset-bottom));z-index:5}.client-tabs>div{width:min(100%,700px);margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.client-tabs button{border:0;background:transparent;color:#999;padding:8px 2px;border-radius:10px;font-size:10px}.client-tabs button.active{color:var(--pink);background:#241a21}
+.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:11px;color:#c9c4c7}.field input,.field select,.field textarea{width:100%;background:#0e0e0e;border:1px solid #393939;color:var(--white);padding:11px;border-radius:9px;outline:none}.field textarea{min-height:75px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);white-space:nowrap}.table th{color:var(--muted);font-weight:600}.empty{padding:22px;border:1px dashed #444;border-radius:12px;color:var(--muted);font-size:12px;text-align:center}
+.admin-shell{display:grid;grid-template-columns:205px minmax(0,1fr);gap:16px}.side{background:#111;border:1px solid var(--line);border-radius:15px;padding:12px;height:max-content;position:sticky;top:10px}.side button{width:100%;display:block;text-align:left;background:transparent;border:0;color:#aaa;padding:11px;border-radius:9px;font-size:12px;margin:2px 0}.side button.active{background:#2b1d28;color:var(--pink)}.admin-main{min-width:0}.recipe-card{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:12px;background:#111;border:1px solid var(--line);border-radius:13px;margin:10px 0}.recipe-card img{width:100px;height:100px;object-fit:cover;border-radius:10px;background:#222}.exercise-card{display:grid;grid-template-columns:116px 1fr;gap:14px;padding:12px;background:#111;border:1px solid var(--line);border-radius:13px;margin:10px 0}.exercise-card img{width:116px;height:116px;object-fit:cover;border-radius:10px;background:#222}.day-block{padding:13px;margin:12px 0;background:#111;border:1px solid var(--line);border-radius:12px}.routine-row{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(62px,1fr)) auto;gap:7px;align-items:end;margin:9px 0;padding:9px;background:#1a1a1a;border-radius:10px}.routine-row .field{margin:0}.routine-row input,.routine-row select{min-width:0}.client-exercise{display:grid;grid-template-columns:82px 1fr;gap:12px;padding:11px;margin:9px 0;background:#111;border:1px solid var(--line);border-radius:12px}.client-exercise img{width:82px;height:82px;object-fit:cover;border-radius:9px}.client-exercise .muted{margin:4px 0 0}@media(max-width:520px){.exercise-card{grid-template-columns:90px 1fr}.exercise-card img{width:90px;height:90px}.routine-row{grid-template-columns:1fr 1fr}.routine-row .exercise-select{grid-column:1/-1}.client-exercise{grid-template-columns:70px 1fr}.client-exercise img{width:70px;height:70px}}.recipe-meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.recipe-meta span{font-size:10px;color:var(--pink);background:#352332;padding:5px 7px;border-radius:15px}.recipe-details{white-space:pre-wrap;color:#c9c4c7;font-size:12px;line-height:1.55}.recipe-category{margin-top:20px;color:var(--pink);font-size:12px;letter-spacing:1.5px;font-weight:800}.notice{border:1px solid #594354;background:#211821;color:#e8c6da;border-radius:12px;padding:12px;font-size:11px;line-height:1.5;margin:12px 0}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.open{display:flex}.modal-box{width:min(100%,520px);max-height:90vh;overflow:auto;background:#171717;border:1px solid #444;border-radius:16px;padding:19px}.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#292329;border:1px solid #68425b;padding:10px 14px;border-radius:20px;font-size:12px;display:none;z-index:20}
+@media(max-width:700px){.admin-shell{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:5px}.side button{white-space:nowrap;width:auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app{padding:14px 14px 100px}}
+@media(max-width:430px){.form-grid{grid-template-columns:1fr}.metric strong{font-size:23px}.logo{width:145px}}
+
+.hidden{display:none!important}
+.loading{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:30;color:var(--muted);font-size:13px}
+.login-wrap{min-height:65vh;display:grid;place-items:center}.login-box{width:min(100%,420px)}
+.link{background:none;border:0;color:var(--pink);font-size:12px;padding:8px 0;text-decoration:underline}
+.err{color:#ff9b9b;font-size:12px;min-height:16px;margin-top:8px}.ok{color:var(--green);font-size:12px;margin-top:8px}
+.btn:disabled{opacity:.5;cursor:default}
+.day-block.today{border-color:#68425b}
+.meal-slot{margin:12px 0 4px;color:var(--pink);font-size:10px;letter-spacing:1.5px;font-weight:800;text-transform:uppercase}
+.meal-item{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:9px;margin:7px 0;background:#161616;border:1px solid var(--line);border-radius:11px}
+.meal-item img,.meal-item .ph{width:64px;height:64px;object-fit:cover;border-radius:8px;background:#222}
+.meal-row{display:grid;grid-template-columns:110px minmax(0,1.6fr) minmax(0,1.2fr) minmax(70px,1fr) auto;gap:7px;align-items:end;margin:9px 0;padding:9px;background:#1a1a1a;border-radius:10px}
+.meal-row .field{margin:0}.meal-row input,.meal-row select{min-width:0}
+.bar{height:6px;background:#2a2a2a;border-radius:6px;overflow:hidden;margin-top:10px}.bar>i{display:block;height:100%;background:var(--pink)}
+.entry{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}
+.consent-check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:13px;line-height:1.5}.consent-check input{width:18px;height:18px;margin-top:2px;accent-color:#ed9bc7}
+@media(max-width:700px){.meal-row{grid-template-columns:1fr 1fr}.meal-row .wide{grid-column:1/-1}}
+</style></head>
+<body>
+<div class="loading" id="loadingArea"><span data-i18n="loading">Cargando…</span></div>
+<main class="app">
+<header><img class="logo" src="data:image/webp;base64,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" alt="Fitness with Purpose"><div class="header-actions">
+<select id="language" class="lang" aria-label="Language"><option value="es">ES</option><option value="en">EN</option></select>
+<button class="btn ghost hidden" id="adminEntry" data-i18n="adminAccess">Admin</button>
+<button class="btn ghost hidden" id="logoutBtn" data-i18n="logout">Salir</button></div></header>
+
+<section id="setupArea" class="login-wrap hidden"><div class="card login-box"><div class="eyebrow">FITNESS WITH PURPOSE</div><h1 data-i18n="setupTitle"></h1><p class="subtitle" data-i18n="setupText"></p></div></section>
+
+<section id="loginArea" class="login-wrap hidden"><form id="loginForm" class="card login-box">
+<div class="eyebrow">FITNESS WITH PURPOSE</div><h1 data-i18n="loginTitle"></h1><p class="subtitle" data-i18n="loginSubtitle"></p>
+<div class="field"><label data-i18n="email"></label><input id="loginEmail" type="email" autocomplete="username" required></div>
+<div class="field"><label data-i18n="password"></label><input id="loginPass" type="password" autocomplete="current-password" required></div>
+<button class="btn primary" style="width:100%" id="loginBtn" data-i18n="signIn"></button>
+<div class="err" id="loginErr"></div>
+<button type="button" class="link" id="forgotBtn" data-i18n="forgot"></button></form></section>
+
+<section id="passwordArea" class="login-wrap hidden"><form id="passwordForm" class="card login-box">
+<div class="eyebrow">FITNESS WITH PURPOSE</div><h1 data-i18n="setPwTitle"></h1><p class="subtitle" data-i18n="setPwDesc"></p>
+<div class="field"><label data-i18n="newPassword"></label><input id="pw1" type="password" autocomplete="new-password" minlength="8" required></div>
+<div class="field"><label data-i18n="repeatPassword"></label><input id="pw2" type="password" autocomplete="new-password" minlength="8" required></div>
+<button class="btn primary" style="width:100%" data-i18n="savePassword"></button><div class="err" id="pwErr"></div></form></section>
+
+<section id="consentArea" class="login-wrap hidden"><form id="consentForm" class="card login-box">
+<div class="eyebrow">FITNESS WITH PURPOSE</div><h1 data-i18n="consentTitle"></h1><p class="subtitle" data-i18n="consentText"></p>
+<label class="consent-check"><input type="checkbox" id="consentBox" required><span data-i18n="consentCheck"></span></label>
+<button class="btn primary" style="width:100%" data-i18n="consentBtn"></button></form></section>
+
+<section id="clientArea" class="hidden">
+<div class="welcome"><div class="row" style="align-items:flex-start"><div><div class="eyebrow" data-i18n="personalSpace"></div><h1><span data-i18n="hello"></span> <span id="clientName"></span></h1><p class="subtitle" data-i18n="todaySummary"></p></div>
+<div id="previewWrap" class="hidden" style="min-width:145px"><label class="muted" for="previewClient" style="display:block;font-size:10px;margin-bottom:5px" data-i18n="previewLabel"></label><select id="previewClient" class="lang" style="max-width:170px;width:100%"></select></div></div></div>
+<section id="client-home" class="view active">
+<div class="section-head"><h2 data-i18n="dailyGoals"></h2></div>
+<div id="homeGoals"></div></section>
+<section id="client-training" class="view card"><div class="eyebrow" data-i18n="yourPlan"></div><h2 data-i18n="training"></h2><p class="muted" data-i18n="trainingDesc"></p><div id="clientWorkoutList" class="stack"></div></section>
+<section id="client-nutrition" class="view card"><div class="eyebrow" data-i18n="yourFood"></div><h2 data-i18n="nutrition"></h2><p class="muted" data-i18n="nutritionDesc"></p><div id="clientNutritionList" class="stack"></div></section>
+<section id="client-profile" class="view card"><div class="eyebrow" data-i18n="yourProfile"></div><h2 data-i18n="profile"></h2><p class="muted" data-i18n="profileDesc"></p><div id="clientProfileBox"></div></section>
+<section id="client-recipes" class="view card"><div class="eyebrow" data-i18n="dailyIdeas"></div><h2 data-i18n="recipes"></h2><p class="muted" data-i18n="recipesDesc"></p><div id="clientRecipeList"></div></section>
+</section>
+<nav class="client-tabs hidden" id="clientNav"><div>
+<button class="active" data-client="client-training">⌁ <span data-i18n="trainingShort"></span></button><button data-client="client-nutrition">◉ <span data-i18n="nutrition"></span></button><button data-client="client-profile">ⓘ <span data-i18n="profileShort"></span></button><button data-client="client-recipes">✳ <span data-i18n="recipes"></span></button>
+</div></nav>
+
+<section id="adminArea" class="hidden">
+<div class="welcome"><div class="eyebrow">FITNESS WITH PURPOSE</div><h1 data-i18n="adminTitle"></h1><p class="subtitle" data-i18n="adminSubtitle"></p></div>
+<div class="admin-shell"><aside class="side" id="adminNav">
+<button class="active" data-admin="dashboard" data-i18n="dashboard"></button><button data-admin="clients" data-i18n="clients"></button><button data-admin="library" data-i18n="library"></button><button data-admin="workouts" data-i18n="workoutPlans"></button><button data-admin="mealplans" data-i18n="mealPlans"></button><button data-admin="progress" data-i18n="progress"></button><button data-admin="settings" data-i18n="settings"></button><button id="backClient" data-i18n="backClient"></button>
+</aside><div class="admin-main">
+<section class="view active" id="admin-dashboard"><div class="grid">
+<div class="metric"><span data-i18n="totalClients"></span><strong id="clientCount">0</strong><span data-i18n="registered"></span></div>
+<div class="metric"><span data-i18n="libraryItems"></span><strong id="contentCount">0</strong><span data-i18n="bilingualItems"></span></div>
+<div class="metric"><span data-i18n="activePlans"></span><strong id="planCount">0</strong><span data-i18n="trainingNutrition"></span></div></div>
+<div class="section-head"><h2 data-i18n="recentActivity"></h2></div><div class="card muted" data-i18n="dashboardHint"></div></section>
+
+<section class="view" id="admin-clients"><div class="section-head"><h2 data-i18n="clientManagement"></h2><button class="btn primary" id="addClient" data-i18n="addClient"></button></div><div class="card table-wrap"><table class="table"><thead><tr><th data-i18n="name"></th><th data-i18n="email"></th><th data-i18n="languageLabel"></th><th data-i18n="goal"></th><th></th></tr></thead><tbody id="clientsRows"></tbody></table><div id="clientsEmpty" class="empty" data-i18n="noClients"></div></div></section>
+
+<section class="view" id="admin-library"><div class="section-head"><h2 data-i18n="contentLibrary"></h2><button class="btn primary" id="addContent" data-i18n="addContent"></button></div><p class="muted" data-i18n="libraryDesc"></p><div class="card table-wrap"><table class="table"><thead><tr><th data-i18n="image"></th><th data-i18n="type"></th><th data-i18n="spanish"></th><th data-i18n="english"></th><th></th></tr></thead><tbody id="contentRows"></tbody></table><div id="contentEmpty" class="empty" data-i18n="noContent"></div></div></section>
+
+<section class="view" id="admin-workouts"><div class="section-head"><h2 data-i18n="workoutPlans"></h2><button class="btn primary" id="addWorkout" data-i18n="createPlan"></button></div><div id="workoutList" class="stack"></div></section>
+<section class="view" id="admin-mealplans"><div class="section-head"><h2 data-i18n="mealPlans"></h2><button class="btn primary" id="addMeal" data-i18n="createPlan"></button></div><div id="mealList" class="stack"></div></section>
+<section class="view" id="admin-progress"><div class="section-head"><h2 data-i18n="progress"></h2></div><div class="card"><p class="muted" data-i18n="progressDesc"></p><div class="field"><label data-i18n="selectClient"></label><select id="progressClient"></select></div><div class="form-grid"><div class="field"><label data-i18n="weightKg"></label><input id="progressWeight" type="number" step=".1" min="1" max="499"></div><div class="field"><label data-i18n="measurements"></label><input id="progressNotes"></div></div><button class="btn primary" id="saveProgress" data-i18n="addEntry"></button><div id="progressHistory" style="margin-top:14px"></div></div></section>
+<section class="view" id="admin-settings"><div class="section-head"><h2 data-i18n="settings"></h2></div><div class="card"><div class="field"><label data-i18n="displayName"></label><input id="settingName"></div><div class="field"><label data-i18n="defaultLanguage"></label><select id="defaultLang"><option value="es">Español</option><option value="en">English</option></select></div><button class="btn primary" id="saveSettings" data-i18n="save"></button></div></section>
+</div></div></section>
+</main>
+
+<div class="modal" id="modal"><div class="modal-box"><div class="row"><h2 id="modalTitle"></h2><button class="btn ghost" id="closeModal">✕</button></div><form id="modalForm"></form></div></div><div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ============ CONFIGURATION: paste your own values (Project Settings -> API) ============ */
+const SUPABASE_URL="https://arnkhsextydtbxhtauza.supabase.co";
+sb_publishable_AqEBY1wdOK9V2aMZ89yMmw_9vI0wKvN   // safe to expose: protected by Row Level Security
+/* ======================================================================================== */
+const BUCKET="content-images";
+
+const TR={
+es:{
+adminAccess:"Administración",logout:"Salir",loading:"Cargando…",
+setupTitle:"Falta conectar Supabase",setupText:"Abre este archivo y rellena SUPABASE_URL y SUPABASE_ANON_KEY al inicio del script. Los pasos completos están en SETUP.md.",
+loginTitle:"Accede a tu espacio",loginSubtitle:"Plataforma privada de entrenamiento personal.",email:"Correo electrónico",password:"Contraseña",signIn:"Entrar",forgot:"He olvidado mi contraseña",resetSent:"Si el correo existe, recibirás un enlace para crear una nueva contraseña.",needEmail:"Escribe tu correo arriba.",badLogin:"Correo o contraseña incorrectos.",
+setPwTitle:"Crea tu contraseña",setPwDesc:"Elige una contraseña para acceder a tu espacio.",newPassword:"Nueva contraseña",repeatPassword:"Repite la contraseña",savePassword:"Guardar contraseña",pwShort:"Mínimo 8 caracteres.",pwMismatch:"Las contraseñas no coinciden.",
+consentTitle:"Tus datos y tu privacidad",consentText:"Para preparar y ajustar tu plan, tu entrenadora tratará los datos que introduzcas o que ella registre: perfil, objetivos, peso, medidas, preferencias y restricciones alimentarias, y tus planes de entrenamiento y nutrición. Solo tú y tu entrenadora podéis verlos. Puedes descargarlos o pedir su eliminación en cualquier momento.",consentCheck:"He leído y acepto el tratamiento de mis datos para este fin.",consentBtn:"Continuar",
+personalSpace:"Tu espacio personal",hello:"¡Hola!",todaySummary:"Este es tu resumen de hoy. Vamos paso a paso.",previewLabel:"Vista de prueba",demo:"Demo",
+dailyGoals:"Objetivos diarios",protein:"Proteínas",carbs:"Carbohidratos",fats:"Grasas",kcal:"Calorías",dailyTarget:"Objetivo diario",todayPlanned:"Planificado hoy",energyBalance:"Balance energético",noTargetsYet:"Tu entrenadora aún no ha definido tus objetivos.",
+yourPlan:"Tu planificación",training:"Entrenamiento",trainingShort:"Entreno",trainingDesc:"Tu rutina semanal y los ejercicios preparados para ti.",noWorkout:"Todavía no tienes un plan de entrenamiento asignado.",pickPreview:"Selecciona un cliente en «Vista de prueba» para comprobar lo que ve.",restDay:"Día de descanso",sets:"series",reps:"reps",rest:"descanso",today:"Hoy",
+yourFood:"Tu alimentación",nutrition:"Nutrición",nutritionDesc:"Consulta tu planificación nutricional y organiza tus comidas según tus objetivos.",nutritionNote:"Los valores nutricionales corresponden a la ración indicada en cada comida.",noMealPlan:"Todavía no tienes un plan nutricional asignado.",dayTotal:"Total del día",
+breakfast:"Desayuno",lunch:"Comida",dinner:"Cena",snack:"Snack",breakfastP:"DESAYUNOS",lunchP:"COMIDAS",dinnerP:"CENAS",snackP:"SNACKS",
+yourProfile:"Tu perfil",profile:"Información adicional",profileShort:"Información",profileDesc:"Tu información personal y los datos relevantes para adaptar tu planificación.",
+height:"Altura (cm)",prefs:"Preferencias",restrictions:"Restricciones o lesiones",coachSets:"Definido por tu entrenadora",
+progress:"Seguimiento y evolución",weightKg:"Peso (kg)",date:"Fecha",notes:"Notas",addEntry:"Añadir registro",noProgress:"Todavía no hay registros.",
+myData:"Mis datos",downloadData:"Descargar mis datos",deleteHint:"Para eliminar tu cuenta y todos tus datos, pídeselo a tu entrenadora.",
+dailyIdeas:"Ideas para tu día a día",recipes:"Recetas",recipesDesc:"Una colección de recetas para ayudarte a seguir tu planificación de forma práctica.",noRecipes:"Todavía no hay recetas asignadas.",prep:"Preparación",
+adminTitle:"Panel de administración",adminSubtitle:"Gestiona clientes, contenidos y planes desde un único lugar.",dashboard:"Dashboard",clients:"Clientes",library:"Biblioteca",workoutPlans:"Planes de entrenamiento",mealPlans:"Planes nutricionales",settings:"Configuración",backClient:"Volver al área cliente",
+totalClients:"Clientes totales",registered:"Registrados",libraryItems:"Contenidos",bilingualItems:"Elementos bilingües",activePlans:"Planes creados",trainingNutrition:"Entrenamiento y nutrición",recentActivity:"Actividad reciente",dashboardHint:"Usa el menú para invitar clientes, crear contenidos bilingües y asignar planes.",
+clientManagement:"Gestión de clientes",addClient:"+ Invitar cliente",name:"Nombre",languageLabel:"Idioma",goal:"Objetivo",noClients:"Todavía no hay clientes. Invita al primero.",
+contentLibrary:"Biblioteca de contenidos",addContent:"+ Añadir contenido",libraryDesc:"Cada elemento tiene campos separados en español e inglés, sin depender de traducciones automáticas.",type:"Tipo",image:"Imagen",spanish:"Español",english:"English",noContent:"Todavía no hay contenidos.",
+createPlan:"+ Crear plan",noPlans:"Todavía no hay planes.",progressDesc:"Consulta y registra la evolución de cada cliente.",selectClient:"Seleccionar cliente",measurements:"Medidas / notas",displayName:"Tu nombre",defaultLanguage:"Idioma",
+edit:"Editar",delete:"Eliminar",cancel:"Cancelar",save:"Guardar",none:"Sin asignar",choose:"— Selecciona —",saved:"Guardado",
+category:"Tipo de contenido",exercise:"Ejercicio",recipe:"Receta",food:"Alimento",mobility:"Movilidad",
+titleEs:"Nombre en español",titleEn:"Name in English",descriptionEs:"Descripción en español",descriptionEn:"Description in English",mealCategory:"Categoría de receta",ingredientsEs:"Ingredientes y cantidades · Español",ingredientsEn:"Ingredients and amounts · English",prepEs:"Preparación · Español",prepEn:"Preparation · English",photo:"Fotografía / Image",photoHint:"Selecciona una imagen desde tu móvil o tu ordenador. Se optimizará automáticamente.",photoErr:"No se pudo cargar la imagen. Prueba con otra foto.",
+planName:"Nombre del plan",assignTo:"Asignar a cliente",pickClient:"Selecciona cliente",detailsEs:"Descripción / objetivo (ES)",detailsEn:"Plan description (EN)",
+createWorkout:"Crear plan de entrenamiento",editWorkout:"Editar plan de entrenamiento",createMeal:"Crear plan nutricional",editMeal:"Editar plan nutricional",workoutHelp:"Añade ejercicios desde tu Biblioteca y organiza cada sesión por día. Los días vacíos son descanso.",mealHelp:"Organiza las comidas de cada día con recetas de tu Biblioteca o con texto libre.",
+addExercise:"+ Añadir ejercicio",addMealItem:"+ Añadir comida",exerciseL:"Ejercicio",selectExercise:"Selecciona ejercicio",slotL:"Momento",recipeOrFood:"Receta / alimento",freeText:"Texto libre",amount:"Cantidad",setsL:"Series",repsL:"Reps",restL:"Descanso",noRecipeOpt:"— Sin receta —",
+assignRecipesTitle:"Asignar recetas",assignRecipesHelp:"Selecciona las recetas que verá {n} en su espacio personal.",noRecipesInCat:"Todavía no hay recetas en esta categoría.",
+inviteHint:"El cliente recibirá un correo para crear su contraseña.",inviteSent:"Invitación enviada",clientUpdated:"Cliente actualizado",editClient:"Editar cliente",
+confirmDeleteClient:"¿Eliminar a este cliente y TODOS sus datos? No se puede deshacer.",confirmDeleteContent:"¿Eliminar este contenido? También se quitará de los planes donde aparezca.",confirmDelete:"¿Seguro que quieres eliminar este elemento?",
+exercisesN:"ejercicios",mealsN:"comidas",
+profileSaved:"Perfil guardado",consentErr:"No se pudo guardar tu aceptación."
+},
+en:{
+adminAccess:"Admin",logout:"Log out",loading:"Loading…",
+setupTitle:"Supabase isn't connected yet",setupText:"Open this file and fill in SUPABASE_URL and SUPABASE_ANON_KEY at the top of the script. Full steps are in SETUP.md.",
+loginTitle:"Sign in to your space",loginSubtitle:"Private personal training platform.",email:"Email",password:"Password",signIn:"Sign in",forgot:"I forgot my password",resetSent:"If that email exists, you'll receive a link to set a new password.",needEmail:"Enter your email above.",badLogin:"Wrong email or password.",
+setPwTitle:"Create your password",setPwDesc:"Choose a password to access your space.",newPassword:"New password",repeatPassword:"Repeat password",savePassword:"Save password",pwShort:"At least 8 characters.",pwMismatch:"Passwords don't match.",
+consentTitle:"Your data and privacy",consentText:"To prepare and adjust your plan, your coach will process the data you enter or she records: profile, goals, weight, measurements, dietary preferences and restrictions, and your training and nutrition plans. Only you and your coach can see it. You can download it or ask for its deletion at any time.",consentCheck:"I have read and accept the processing of my data for this purpose.",consentBtn:"Continue",
+personalSpace:"Your personal space",hello:"Hello!",todaySummary:"Here is your summary for today. One step at a time.",previewLabel:"Preview as",demo:"Demo",
+dailyGoals:"Daily goals",protein:"Protein",carbs:"Carbohydrates",fats:"Fats",kcal:"Calories",dailyTarget:"Daily target",todayPlanned:"Planned today",energyBalance:"Energy balance",noTargetsYet:"Your coach hasn't set your targets yet.",
+yourPlan:"Your plan",training:"Workout",trainingShort:"Workout",trainingDesc:"Your weekly routine and the exercises prepared for you.",noWorkout:"No workout plan assigned yet.",pickPreview:"Choose a client in the preview selector to see what they see.",restDay:"Rest day",sets:"sets",reps:"reps",rest:"rest",today:"Today",
+yourFood:"Your nutrition",nutrition:"Nutrition",nutritionDesc:"Check your nutrition plan and organise meals around your goals.",nutritionNote:"Nutrition values correspond to the portion listed for each meal.",noMealPlan:"No nutrition plan assigned yet.",dayTotal:"Day total",
+breakfast:"Breakfast",lunch:"Lunch",dinner:"Dinner",snack:"Snack",breakfastP:"BREAKFASTS",lunchP:"LUNCHES",dinnerP:"DINNERS",snackP:"SNACKS",
+yourProfile:"Your profile",profile:"Additional information",profileShort:"Profile",profileDesc:"Your personal information and details used to tailor your plan.",
+height:"Height (cm)",prefs:"Preferences",restrictions:"Restrictions or injuries",coachSets:"Set by your coach",
+progress:"Progress tracking",weightKg:"Weight (kg)",date:"Date",notes:"Notes",addEntry:"Add entry",noProgress:"No entries yet.",
+myData:"My data",downloadData:"Download my data",deleteHint:"To delete your account and all your data, ask your coach.",
+dailyIdeas:"Ideas for your day",recipes:"Recipes",recipesDesc:"A collection of recipes to help you follow your plan in a practical way.",noRecipes:"No recipes assigned yet.",prep:"Preparation",
+adminTitle:"Administration panel",adminSubtitle:"Manage clients, content and plans from one place.",dashboard:"Dashboard",clients:"Clients",library:"Content library",workoutPlans:"Workout plans",mealPlans:"Nutrition plans",settings:"Settings",backClient:"Back to client area",
+totalClients:"Total clients",registered:"Registered",libraryItems:"Content items",bilingualItems:"Bilingual entries",activePlans:"Plans created",trainingNutrition:"Workout and nutrition",recentActivity:"Recent activity",dashboardHint:"Use the menu to invite clients, create bilingual content and assign plans.",
+clientManagement:"Client management",addClient:"+ Invite client",name:"Name",languageLabel:"Language",goal:"Goal",noClients:"No clients yet. Invite your first client.",
+contentLibrary:"Content library",addContent:"+ Add content",libraryDesc:"Each item has separate Spanish and English fields, with no reliance on automatic translation.",type:"Type",image:"Image",spanish:"Spanish",english:"English",noContent:"No content yet.",
+createPlan:"+ Create plan",noPlans:"No plans yet.",progressDesc:"Review and record each client's progress.",selectClient:"Select client",measurements:"Measurements / notes",displayName:"Your name",defaultLanguage:"Language",
+edit:"Edit",delete:"Delete",cancel:"Cancel",save:"Save",none:"Unassigned",choose:"— Select —",saved:"Saved",
+category:"Content type",exercise:"Exercise",recipe:"Recipe",food:"Food",mobility:"Mobility",
+titleEs:"Name in Spanish",titleEn:"Name in English",descriptionEs:"Description in Spanish",descriptionEn:"Description in English",mealCategory:"Recipe category",ingredientsEs:"Ingredients and amounts · Spanish",ingredientsEn:"Ingredients and amounts · English",prepEs:"Preparation · Spanish",prepEn:"Preparation · English",photo:"Photo / Image",photoHint:"Pick an image from your phone or computer. It will be optimised automatically.",photoErr:"The image couldn't be loaded. Try another photo.",
+planName:"Plan name",assignTo:"Assign to client",pickClient:"Select client",detailsEs:"Description / goal (ES)",detailsEn:"Plan description (EN)",
+createWorkout:"Create workout plan",editWorkout:"Edit workout plan",createMeal:"Create nutrition plan",editMeal:"Edit nutrition plan",workoutHelp:"Add exercises from your Library and organise each session by day. Empty days are rest days.",mealHelp:"Organise each day's meals using recipes from your Library or free text.",
+addExercise:"+ Add exercise",addMealItem:"+ Add meal",exerciseL:"Exercise",selectExercise:"Select exercise",slotL:"Meal",recipeOrFood:"Recipe / food",freeText:"Free text",amount:"Amount",setsL:"Sets",repsL:"Reps",restL:"Rest",noRecipeOpt:"— No recipe —",
+assignRecipesTitle:"Assign recipes",assignRecipesHelp:"Select the recipes {n} will see in their personal space.",noRecipesInCat:"No recipes in this category yet.",
+inviteHint:"The client will receive an email to create their password.",inviteSent:"Invitation sent",clientUpdated:"Client updated",editClient:"Edit client",
+confirmDeleteClient:"Delete this client and ALL their data? This cannot be undone.",confirmDeleteContent:"Delete this content? It will also be removed from any plans that use it.",confirmDelete:"Are you sure you want to delete this item?",
+exercisesN:"exercises",mealsN:"meals",
+profileSaved:"Profile saved",consentErr:"Your consent couldn't be saved."
+}};
+const DAYS={es:["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],en:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]};
+const SLOTS=["breakfast","lunch","dinner","snack"];
+const AREAS=["loadingArea","setupArea","loginArea","passwordArea","consentArea","clientArea","adminArea"];
+
+let lang=localStorage.getItem("fwp_lang")||"es";
+let sb=null, viewId="";
+const S={me:null,profiles:[],contents:[],plans:[],planItems:[],meals:[],mealItems:[],assign:[],progress:[],urls:{}};
+
+const $=id=>document.getElementById(id);
+const t=k=>(TR[lang]&&TR[lang][k])||TR.es[k]||k;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pick=(es,en)=>lang==="en"?(en||es||""):(es||en||"");
+const nm=c=>c?pick(c.name_es,c.name_en):"";
+const ds=c=>c?pick(c.desc_es,c.desc_en):"";
+const num=v=>(v===""||v==null)?null:Number(v);
+const ok=async q=>{const r=await q;if(r.error)throw r.error;return r.data};
+const todayIdx=()=>((new Date().getDay()+6)%7)+1;
+const DAYIDX=[1,2,3,4,5,6,7];
+
+function toast(msg,ms=2600){const el=$("toast");el.textContent=msg;el.style.display="block";clearTimeout(toast._t);toast._t=setTimeout(()=>el.style.display="none",ms)}
+function fail(e){console.error(e);toast((e&&e.message)||String(e),4500)}
+async function fnError(error){try{const j=await error.context.json();return new Error(j.error||error.message)}catch(_){return error}}
+
+function tr(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
+  $("language").value=lang;
+}
+function show(id){
+  AREAS.forEach(a=>$(a).classList.toggle("hidden",a!==id));
+  $("clientNav").classList.toggle("hidden",id!=="clientArea");
+  const signedIn=!!S.me;
+  $("logoutBtn").classList.toggle("hidden",!signedIn);
+  $("adminEntry").classList.toggle("hidden",!(signedIn&&S.me.role==="admin"&&id!=="adminArea"));
+}
+function showClient(id){
+  show("clientArea");
+  document.querySelectorAll("#clientArea .view").forEach(v=>v.classList.toggle("active",v.id===id));
+  document.querySelectorAll("#clientNav button").forEach(b=>b.classList.toggle("active",b.dataset.client===id));
+  window.scrollTo(0,0);
+}
+function showAdmin(section){
+  show("adminArea");
+  document.querySelectorAll("#adminArea .view").forEach(v=>v.classList.toggle("active",v.id==="admin-"+section));
+  document.querySelectorAll("#adminNav button[data-admin]").forEach(b=>b.classList.toggle("active",b.dataset.admin===section));
+}
+
+/* ---------- modal + form helpers ---------- */
+function openModal(title,html,onSave){
+  $("modalTitle").textContent=title;
+  $("modalForm").onclick=null;
+  $("modalForm").innerHTML=html+`<div class="row" style="margin-top:15px"><button type="button" class="btn ghost" id="cancelForm">${t("cancel")}</button><button class="btn primary" type="submit" id="submitForm">${t("save")}</button></div>`;
+  $("modal").classList.add("open");
+  $("cancelForm").onclick=closeModal;
+  $("modalForm").onsubmit=async e=>{
+    e.preventDefault();const b=$("submitForm");b.disabled=true;
+    try{await onSave(Object.fromEntries(new FormData(e.target)),e.target);closeModal()}
+    catch(err){fail(err)}finally{b.disabled=false}
+  };
+}
+function closeModal(){$("modal").classList.remove("open");$("modalForm").onsubmit=null;$("modalForm").onclick=null}
+const field=(label,name,value="",type="text",req=false,extra="")=>`<div class="field"><label>${label}</label><input name="${name}" type="${type}" value="${esc(value)}" ${req?"required":""} ${extra}></div>`;
+const area=(label,name,value="")=>`<div class="field"><label>${label}</label><textarea name="${name}">${esc(value)}</textarea></div>`;
+const select=(label,name,opts,cur,extra="")=>`<div class="field"><label>${label}</label><select name="${name}" ${extra}>${opts.map(([v,l])=>`<option value="${esc(v)}" ${String(cur??"")===String(v)?"selected":""}>${esc(l)}</option>`).join("")}</select></div>`;
+const btn=(act,id,label,cls="")=>`<button class="btn small ${cls}" data-act="${act}" data-id="${esc(id)}">${esc(label)}</button>`;
+const langOpts=[["es","Español"],["en","English"]];
+
+/* ---------- data ---------- */
+async function loadAll(){
+  const [p,c,w,wi,m,mi,a,pr]=await Promise.all([
+    ok(sb.from("profiles").select("*").order("created_at")),
+    ok(sb.from("contents").select("*").order("created_at")),
+    ok(sb.from("workout_plans").select("*").order("created_at")),
+    ok(sb.from("plan_items").select("*").order("position")),
+    ok(sb.from("meal_plans").select("*").order("created_at")),
+    ok(sb.from("meal_plan_items").select("*").order("position")),
+    ok(sb.from("recipe_assignments").select("*")),
+    ok(sb.from("progress_entries").select("*").order("entry_date",{ascending:false}).order("created_at",{ascending:false}))
+  ]);
+  Object.assign(S,{profiles:p,contents:c,plans:w,planItems:wi,meals:m,mealItems:mi,assign:a,progress:pr});
+  S.me=p.find(x=>x.id===S.me.id)||S.me;
+  await refreshUrls();
+}
+async function refreshUrls(){
+  const paths=[...new Set(S.contents.map(c=>c.photo_path).filter(Boolean))];
+  S.urls={};
+  if(!paths.length)return;
+  const {data,error}=await sb.storage.from(BUCKET).createSignedUrls(paths,3600);
+  if(error)throw error;
+  data.forEach(d=>{if(d.signedUrl)S.urls[d.path]=d.signedUrl});
+}
+async function refresh(){await loadAll();render()}
+
+/* ---------- image helpers ---------- */
+function compressImage(file){
+  return new Promise((resolve,reject)=>{
+    if(!file.type.startsWith("image/")){reject(new Error(t("photoErr")));return}
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error(t("photoErr")))};
+    img.onload=()=>{
+      const max=1200,scale=Math.min(1,max/Math.max(img.width,img.height));
+      const cv=document.createElement("canvas");
+      cv.width=Math.max(1,Math.round(img.width*scale));cv.height=Math.max(1,Math.round(img.height*scale));
+      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+      URL.revokeObjectURL(url);
+      cv.toBlob(b=>b?resolve(b):reject(new Error(t("photoErr"))),"image/jpeg",0.78);
+    };
+    img.src=url;
+  });
+}
+const imgTag=(c,size)=>{
+  const u=c&&c.photo_path&&S.urls[c.photo_path];
+  return u?`<img src="${esc(u)}" alt="${esc(nm(c))}" loading="lazy" style="width:${size}px;height:${size}px">`
+          :`<div class="ph" style="width:${size}px;height:${size}px;background:#222;border-radius:10px"></div>`;
+};
+
+/* ---------- macro helpers ---------- */
+const chips=c=>[c.kcal!=null?`${c.kcal} kcal`:"",c.protein!=null?`P ${c.protein}g`:"",c.carbs!=null?`C ${c.carbs}g`:"",c.fats!=null?`${lang==="en"?"F":"G"} ${c.fats}g`:""].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("");
+const sumMacros=list=>list.reduce((a,c)=>({kcal:a.kcal+(Number(c.kcal)||0),protein:a.protein+(Number(c.protein)||0),carbs:a.carbs+(Number(c.carbs)||0),fats:a.fats+(Number(c.fats)||0)}),{kcal:0,protein:0,carbs:0,fats:0});
+const round1=n=>Math.round(n*10)/10;
+const totalsChips=s=>chips({kcal:round1(s.kcal),protein:round1(s.protein),carbs:round1(s.carbs),fats:round1(s.fats)});
+const vp=()=>S.profiles.find(p=>p.id===viewId)||null;
+const clientLabel=id=>{const p=S.profiles.find(x=>x.id===id);return p?(p.full_name||p.email):t("none")};
+const clientsOnly=()=>S.profiles.filter(p=>p.role==="client");
+
+/* ---------- auth flow ---------- */
+async function boot(){
+  tr();
+  if(!/^https:\/\//.test(SUPABASE_URL)||SUPABASE_URL.includes("YOUR-PROJECT")||SUPABASE_ANON_KEY.includes("YOUR-ANON")){show("setupArea");return}
+  const needsPw=/type=(invite|recovery)/.test(location.hash);
+  sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT"){S.me=null;show("loginArea")}});
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){show("loginArea");return}
+  if(needsPw){show("passwordArea");return}
+  await enter();
+}
+async function enter(){
+  show("loadingArea");
+  try{
+    const {data:{user}}=await sb.auth.getUser();
+    if(!user){show("loginArea");return}
+    S.me=await ok(sb.from("profiles").select("*").eq("id",user.id).single());
+    if(S.me.lang&&S.me.lang!==lang){lang=S.me.lang;localStorage.setItem("fwp_lang",lang)}
+    tr();
+    if(S.me.role!=="admin"&&!S.me.consent_at){show("consentArea");return}
+    await loadAll();
+    viewId=S.me.role==="admin"?(localStorage.getItem("fwp_preview")||""):S.me.id;
+    render();
+    if(S.me.role==="admin")showAdmin("dashboard");else showClient("client-home");
+  }catch(e){fail(e);show("loginArea")}
+}
+
+$("loginForm").onsubmit=async e=>{
+  e.preventDefault();$("loginErr").textContent="";$("loginBtn").disabled=true;
+  const {error}=await sb.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPass").value});
+  $("loginBtn").disabled=false;
+  if(error){$("loginErr").textContent=t("badLogin");return}
+  $("loginPass").value="";await enter();
+};
+$("forgotBtn").onclick=async()=>{
+  const email=$("loginEmail").value.trim();
+  if(!email){$("loginErr").textContent=t("needEmail");return}
+  await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  $("loginErr").innerHTML=`<span class="ok">${esc(t("resetSent"))}</span>`;
+};
+$("passwordForm").onsubmit=async e=>{
+  e.preventDefault();$("pwErr").textContent="";
+  const a=$("pw1").value,b=$("pw2").value;
+  if(a.length<8){$("pwErr").textContent=t("pwShort");return}
+  if(a!==b){$("pwErr").textContent=t("pwMismatch");return}
+  const {error}=await sb.auth.updateUser({password:a});
+  if(error){$("pwErr").textContent=error.message;return}
+  history.replaceState(null,"",location.pathname+location.search);
+  $("pw1").value=$("pw2").value="";await enter();
+};
+$("consentForm").onsubmit=async e=>{
+  e.preventDefault();
+  try{await ok(sb.from("profiles").update({consent_at:new Date().toISOString()}).eq("id",S.me.id));await enter()}
+  catch(err){fail(err);toast(t("consentErr"))}
+};
+$("logoutBtn").onclick=async()=>{await sb.auth.signOut()};
+
+/* ---------- navigation + global events ---------- */
+$("clientNav").addEventListener("click",e=>{const b=e.target.closest("[data-client]");if(b)showClient(b.dataset.client)});
+$("adminNav").addEventListener("click",e=>{const b=e.target.closest("[data-admin]");if(b)showAdmin(b.dataset.admin)});
+$("adminEntry").onclick=()=>showAdmin("dashboard");
+$("backClient").onclick=()=>showClient("client-home");
+$("closeModal").onclick=closeModal;$("modal").onclick=e=>{if(e.target===$("modal"))closeModal()};
+$("language").addEventListener("change",e=>{
+  lang=e.target.value;localStorage.setItem("fwp_lang",lang);tr();if(S.me)render();
+  if(S.me)sb.from("profiles").update({lang}).eq("id",S.me.id).then(r=>{if(r.error)console.error(r.error)});
+});
+$("previewClient").addEventListener("change",()=>{viewId=$("previewClient").value;localStorage.setItem("fwp_preview",viewId);renderClient()});
+$("addClient").onclick=()=>clientForm();$("addContent").onclick=()=>contentForm();
+$("addWorkout").onclick=()=>workoutForm();$("addMeal").onclick=()=>mealForm();
+$("progressClient").addEventListener("change",renderProgressAdmin);
+$("saveProgress").onclick=async()=>{
+  const cid=$("progressClient").value;if(!cid){toast(t("selectClient"));return}
+  try{
+    await ok(sb.from("progress_entries").insert({client_id:cid,weight_kg:num($("progressWeight").value),notes:$("progressNotes").value.trim()||null}));
+    $("progressWeight").value="";$("progressNotes").value="";await refresh();toast(t("saved"));
+  }catch(e){fail(e)}
+};
+$("saveSettings").onclick=async()=>{
+  try{
+    const l=$("defaultLang").value;
+    await ok(sb.from("profiles").update({full_name:$("settingName").value.trim(),lang:l}).eq("id",S.me.id));
+    lang=l;localStorage.setItem("fwp_lang",lang);tr();await refresh();toast(t("saved"));
+  }catch(e){fail(e)}
+};
+
+const ACT={
+  editClient:id=>clientForm(id),recipesClient:id=>assignRecipes(id),delClient:id=>delClient(id),
+  editContent:id=>contentForm(id),delContent:id=>delContent(id),
+  editWorkout:id=>workoutForm(id),delWorkout:id=>delRow("workout_plans",id),
+  editMeal:id=>mealForm(id),delMeal:id=>delRow("meal_plans",id),
+  delProgress:id=>delRow("progress_entries",id,true)
+};
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");
+  if(b&&ACT[b.dataset.act])Promise.resolve(ACT[b.dataset.act](b.dataset.id)).catch(fail);
+});
+async function delRow(table,id,quiet){
+  if(!quiet&&!confirm(t("confirmDelete")))return;
+  await ok(sb.from(table).delete().eq("id",id));await refresh();
+}
+
+/* ---------- admin forms ---------- */
+function clientForm(id){
+  const c=id?S.profiles.find(p=>p.id===id):null;
+  if(!c){
+    openModal(t("addClient"),field(t("name"),"full_name","","text",true)+field(t("email"),"email","","email",true)+select(t("languageLabel"),"lang",langOpts,"es")+`<p class="muted">${t("inviteHint")}</p>`,async d=>{
+      const {data,error}=await sb.functions.invoke("manage-client",{body:{action:"invite",email:d.email.trim(),full_name:d.full_name.trim(),lang:d.lang,redirectTo:location.origin+location.pathname}});
+      if(error)throw await fnError(error);
+      if(data&&data.error)throw new Error(data.error);
+      await refresh();toast(t("inviteSent"));
+    });return;
+  }
+  openModal(t("editClient"),`<p class="muted">${esc(c.email||"")}</p>`+field(t("name"),"full_name",c.full_name||"","text",true)+select(t("languageLabel"),"lang",langOpts,c.lang)+field(t("goal"),"goal",c.goal||"")+
+    `<div class="form-grid">${field(t("kcal"),"target_kcal",c.target_kcal??"","number",false,'min="0"')}${field(t("protein")+" (g)","target_protein",c.target_protein??"","number",false,'min="0"')}${field(t("carbs")+" (g)","target_carbs",c.target_carbs??"","number",false,'min="0"')}${field(t("fats")+" (g)","target_fats",c.target_fats??"","number",false,'min="0"')}</div>`,async d=>{
+    await ok(sb.from("profiles").update({full_name:d.full_name.trim(),lang:d.lang,goal:d.goal.trim()||null,target_kcal:num(d.target_kcal),target_protein:num(d.target_protein),target_carbs:num(d.target_carbs),target_fats:num(d.target_fats)}).eq("id",id));
+    await refresh();toast(t("clientUpdated"));
+  });
+}
+async function delClient(id){
+  if(!confirm(t("confirmDeleteClient")))return;
+  const {data,error}=await sb.functions.invoke("manage-client",{body:{action:"delete",id}});
+  if(error)throw await fnError(error);
+  if(data&&data.error)throw new Error(data.error);
+  if(viewId===id){viewId="";localStorage.removeItem("fwp_preview")}
+  await refresh();
+}
+
+function contentForm(id){
+  const c=id?S.contents.find(x=>x.id===id):{};
+  const types=["exercise","recipe","food","mobility"].map(k=>[k,t(k)]);
+  const cats=SLOTS.map(k=>[k,t(k)]);
+  const recipeFields=`<div id="recipeFields">${select(t("mealCategory"),"meal_category",cats,c.meal_category||"breakfast")}
+    <div class="form-grid">${field(t("kcal"),"kcal",c.kcal??"","number",false,'step="any" min="0"')}${field(t("protein")+" (g)","protein",c.protein??"","number",false,'step="any" min="0"')}${field(t("carbs")+" (g)","carbs",c.carbs??"","number",false,'step="any" min="0"')}${field(t("fats")+" (g)","fats",c.fats??"","number",false,'step="any" min="0"')}</div>
+    ${area(t("ingredientsEs"),"ingredients_es",c.ingredients_es)}${area(t("ingredientsEn"),"ingredients_en",c.ingredients_en)}${area(t("prepEs"),"prep_es",c.prep_es)}${area(t("prepEn"),"prep_en",c.prep_en)}</div>`;
+  const prev=c.photo_path&&S.urls[c.photo_path]?`<img src="${esc(S.urls[c.photo_path])}" alt="" style="width:120px;height:120px;object-fit:cover;border-radius:10px;margin-top:8px">`:"";
+  openModal(id?t("edit"):t("addContent"),
+    select(t("category"),"type",types,c.type||"exercise",'id="contentType"')+field(t("titleEs"),"name_es",c.name_es||"","text",true)+field(t("titleEn"),"name_en",c.name_en||"","text",true)+
+    area(t("descriptionEs"),"desc_es",c.desc_es)+area(t("descriptionEn"),"desc_en",c.desc_en)+
+    `<div class="field"><label>${t("photo")}</label><input id="contentPhotoFile" name="photoFile" type="file" accept="image/*"><small class="muted">${t("photoHint")}</small><div id="contentPhotoPreview">${prev}</div></div>`+recipeFields,
+    async(d,form)=>{
+      const file=form.querySelector('[name="photoFile"]').files[0];
+      let newPath=null;
+      if(file){
+        const blob=await compressImage(file);
+        newPath=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2))+".jpg";
+        const up=await sb.storage.from(BUCKET).upload(newPath,blob,{contentType:"image/jpeg"});
+        if(up.error)throw up.error;
+      }
+      const isRecipe=d.type==="recipe";
+      const row={type:d.type,name_es:d.name_es.trim(),name_en:d.name_en.trim(),desc_es:d.desc_es||null,desc_en:d.desc_en||null,
+        meal_category:isRecipe?d.meal_category:null,kcal:isRecipe?num(d.kcal):null,protein:isRecipe?num(d.protein):null,carbs:isRecipe?num(d.carbs):null,fats:isRecipe?num(d.fats):null,
+        ingredients_es:isRecipe?(d.ingredients_es||null):null,ingredients_en:isRecipe?(d.ingredients_en||null):null,prep_es:isRecipe?(d.prep_es||null):null,prep_en:isRecipe?(d.prep_en||null):null};
+      if(newPath)row.photo_path=newPath;
+      try{
+        if(id)await ok(sb.from("contents").update(row).eq("id",id));else await ok(sb.from("contents").insert(row));
+      }catch(err){if(newPath)await sb.storage.from(BUCKET).remove([newPath]);throw err}
+      if(newPath&&c.photo_path)await sb.storage.from(BUCKET).remove([c.photo_path]);
+      await refresh();toast(t("saved"));
+    });
+  const toggle=()=>{$("recipeFields").style.display=$("contentType").value==="recipe"?"block":"none"};
+  $("contentType").addEventListener("change",toggle);toggle();
+  $("contentPhotoFile").addEventListener("change",async e=>{
+    const f=e.target.files[0];if(!f)return;
+    try{const b=await compressImage(f);$("contentPhotoPreview").innerHTML=`<img src="${URL.createObjectURL(b)}" alt="" style="width:120px;height:120px;object-fit:cover;border-radius:10px;margin-top:8px">`}
+    catch(err){toast(t("photoErr"))}
+  });
+}
+async function delContent(id){
+  if(!confirm(t("confirmDeleteContent")))return;
+  const c=S.contents.find(x=>x.id===id);
+  await ok(sb.from("contents").delete().eq("id",id));
+  if(c&&c.photo_path)await sb.storage.from(BUCKET).remove([c.photo_path]);
+  await refresh();
+}
+
+function assignRecipes(clientId){
+  const client=S.profiles.find(p=>p.id===clientId);if(!client)return;
+  const recipes=S.contents.filter(c=>c.type==="recipe");
+  const assigned=new Set(S.assign.filter(a=>a.client_id===clientId).map(a=>a.content_id));
+  let body=`<p class="muted">${esc(t("assignRecipesHelp").replace("{n}",client.full_name||client.email))}</p>`;
+  SLOTS.forEach(key=>{
+    const items=recipes.filter(r=>r.meal_category===key);
+    body+=`<div class="recipe-category">${t(key+"P")}</div>`;
+    body+=items.length?items.map(r=>`<label class="row" style="justify-content:flex-start;padding:9px 0;border-bottom:1px solid #292929"><input type="checkbox" name="recipeIds" value="${esc(r.id)}" ${assigned.has(r.id)?"checked":""} style="accent-color:#ed9bc7;width:17px;height:17px"><span>${esc(nm(r))}</span></label>`).join(""):`<p class="muted">${t("noRecipesInCat")}</p>`;
+  });
+  openModal(t("assignRecipesTitle"),body,async(d,form)=>{
+    const now=new Set([...form.querySelectorAll('input[name="recipeIds"]:checked')].map(x=>x.value));
+    const add=[...now].filter(x=>!assigned.has(x)),rem=[...assigned].filter(x=>!now.has(x));
+    if(add.length)await ok(sb.from("recipe_assignments").insert(add.map(content_id=>({client_id:clientId,content_id}))));
+    if(rem.length)await ok(sb.from("recipe_assignments").delete().eq("client_id",clientId).in("content_id",rem));
+    await refresh();toast(t("saved"));
+  });
+}
+
+function dayBlocks(rowsHtml,addLabel,addClass){
+  return DAYIDX.map(d=>`<div class="day-block"><div class="row"><strong>${DAYS[lang][d-1]}</strong><button type="button" class="btn small ${addClass}" data-day="${d}">${addLabel}</button></div><div class="day-rows" data-day="${d}">${rowsHtml(d)}</div></div>`).join("");
+}
+function workoutForm(id){
+  const p=id?S.plans.find(x=>x.id===id):{};
+  const items=id?S.planItems.filter(i=>i.plan_id===id):[];
+  const exercises=S.contents.filter(c=>c.type==="exercise"||c.type==="mobility");
+  const exOpts=sel=>`<option value="">${t("selectExercise")}</option>`+exercises.map(ex=>`<option value="${esc(ex.id)}" ${sel===ex.id?"selected":""}>${esc(nm(ex))}</option>`).join("");
+  const rowHtml=(it={})=>`<div class="routine-row"><div class="field exercise-select"><label>${t("exerciseL")}</label><select name="content_id">${exOpts(it.content_id)}</select></div><div class="field"><label>${t("setsL")}</label><input name="sets" type="number" min="1" value="${esc(it.sets??3)}"></div><div class="field"><label>${t("repsL")}</label><input name="reps" value="${esc(it.reps??"10-12")}"></div><div class="field"><label>${t("restL")}</label><input name="rest" value="${esc(it.rest??"60 s")}"></div><button type="button" class="btn small danger remove-row">×</button></div>`;
+  const clientOptions=[["",t("pickClient")],...clientsOnly().map(c=>[c.id,c.full_name||c.email])];
+  const body=field(t("planName"),"name",p.name||"","text",true)+select(t("assignTo"),"client_id",clientOptions,p.client_id||"","required")+area(t("detailsEs"),"desc_es",p.desc_es)+area(t("detailsEn"),"desc_en",p.desc_en)+`<p class="muted">${t("workoutHelp")}</p>`+
+    dayBlocks(d=>items.filter(i=>i.day_index===d).map(rowHtml).join(""),t("addExercise"),"add-row");
+  openModal(id?t("editWorkout"):t("createWorkout"),body,async(d,form)=>{
+    const rows=[];
+    form.querySelectorAll(".day-rows").forEach(wrap=>{
+      let pos=0;
+      wrap.querySelectorAll(".routine-row").forEach(row=>{
+        const cid=row.querySelector('[name="content_id"]').value;if(!cid)return;
+        rows.push({day_index:Number(wrap.dataset.day),position:pos++,content_id:cid,sets:parseInt(row.querySelector('[name="sets"]').value)||null,reps:row.querySelector('[name="reps"]').value.trim()||null,rest:row.querySelector('[name="rest"]').value.trim()||null});
+      });
+    });
+    const plan={name:d.name.trim(),client_id:d.client_id,desc_es:d.desc_es||null,desc_en:d.desc_en||null};
+    let planId=id;
+    if(id)await ok(sb.from("workout_plans").update(plan).eq("id",id));
+    else planId=(await ok(sb.from("workout_plans").insert(plan).select("id").single())).id;
+    const oldIds=S.planItems.filter(i=>i.plan_id===planId).map(i=>i.id);
+    if(rows.length)await ok(sb.from("plan_items").insert(rows.map(r=>({...r,plan_id:planId}))));
+    if(oldIds.length)await ok(sb.from("plan_items").delete().in("id",oldIds));
+    await refresh();toast(t("saved"));
+  });
+  $("modalForm").onclick=e=>{
+    const add=e.target.closest(".add-row");
+    if(add)$("modalForm").querySelector(`.day-rows[data-day="${add.dataset.day}"]`).insertAdjacentHTML("beforeend",rowHtml());
+    const rem=e.target.closest(".remove-row");if(rem)rem.closest(".routine-row").remove();
+  };
+}
+function mealForm(id){
+  const p=id?S.meals.find(x=>x.id===id):{};
+  const items=id?S.mealItems.filter(i=>i.plan_id===id):[];
+  const foods=S.contents.filter(c=>c.type==="recipe"||c.type==="food");
+  const cOpts=sel=>`<option value="">${t("noRecipeOpt")}</option>`+foods.map(c=>`<option value="${esc(c.id)}" ${sel===c.id?"selected":""}>${esc(nm(c))}</option>`).join("");
+  const sOpts=sel=>SLOTS.map(s=>`<option value="${s}" ${sel===s?"selected":""}>${t(s)}</option>`).join("");
+  const rowHtml=(it={})=>`<div class="meal-row"><div class="field"><label>${t("slotL")}</label><select name="slot">${sOpts(it.slot||"breakfast")}</select></div><div class="field wide"><label>${t("recipeOrFood")}</label><select name="content_id">${cOpts(it.content_id)}</select></div><div class="field wide"><label>${t("freeText")}</label><input name="label" value="${esc(it.label||"")}"></div><div class="field"><label>${t("amount")}</label><input name="amount" value="${esc(it.amount||"")}"></div><button type="button" class="btn small danger remove-row">×</button></div>`;
+  const clientOptions=[["",t("pickClient")],...clientsOnly().map(c=>[c.id,c.full_name||c.email])];
+  const body=field(t("planName"),"name",p.name||"","text",true)+select(t("assignTo"),"client_id",clientOptions,p.client_id||"","required")+area(t("detailsEs"),"desc_es",p.desc_es)+area(t("detailsEn"),"desc_en",p.desc_en)+`<p class="muted">${t("mealHelp")}</p>`+
+    dayBlocks(d=>items.filter(i=>i.day_index===d).map(rowHtml).join(""),t("addMealItem"),"add-row");
+  openModal(id?t("editMeal"):t("createMeal"),body,async(d,form)=>{
+    const rows=[];
+    form.querySelectorAll(".day-rows").forEach(wrap=>{
+      let pos=0;
+      wrap.querySelectorAll(".meal-row").forEach(row=>{
+        const cid=row.querySelector('[name="content_id"]').value,label=row.querySelector('[name="label"]').value.trim();
+        if(!cid&&!label)return;
+        rows.push({day_index:Number(wrap.dataset.day),position:pos++,slot:row.querySelector('[name="slot"]').value,content_id:cid||null,label:label||null,amount:row.querySelector('[name="amount"]').value.trim()||null});
+      });
+    });
+    const plan={name:d.name.trim(),client_id:d.client_id,desc_es:d.desc_es||null,desc_en:d.desc_en||null};
+    let planId=id;
+    if(id)await ok(sb.from("meal_plans").update(plan).eq("id",id));
+    else planId=(await ok(sb.from("meal_plans").insert(plan).select("id").single())).id;
+    const oldIds=S.mealItems.filter(i=>i.plan_id===planId).map(i=>i.id);
+    if(rows.length)await ok(sb.from("meal_plan_items").insert(rows.map(r=>({...r,plan_id:planId}))));
+    if(oldIds.length)await ok(sb.from("meal_plan_items").delete().in("id",oldIds));
+    await refresh();toast(t("saved"));
+  });
+  $("modalForm").onclick=e=>{
+    const add=e.target.closest(".add-row");
+    if(add)$("modalForm").querySelector(`.day-rows[data-day="${add.dataset.day}"]`).insertAdjacentHTML("beforeend",rowHtml());
+    const rem=e.target.closest(".remove-row");if(rem)rem.closest(".meal-row").remove();
+  };
+}
+
+/* ---------- rendering: admin ---------- */
+function renderAdmin(){
+  if(!S.me||S.me.role!=="admin")return;
+  const clients=clientsOnly();
+  $("clientCount").textContent=clients.length;$("contentCount").textContent=S.contents.length;$("planCount").textContent=S.plans.length+S.meals.length;
+  $("clientsRows").innerHTML=clients.map(c=>`<tr><td>${esc(c.full_name||"—")}</td><td>${esc(c.email)}</td><td>${c.lang==="en"?"English":"Español"}</td><td>${esc(c.goal||"")}</td><td>${btn("editClient",c.id,t("edit"))} ${btn("recipesClient",c.id,t("recipes"))} ${btn("delClient",c.id,t("delete"),"danger")}</td></tr>`).join("");
+  $("clientsEmpty").style.display=clients.length?"none":"block";
+  $("contentRows").innerHTML=S.contents.map(c=>`<tr><td>${c.photo_path&&S.urls[c.photo_path]?`<img src="${esc(S.urls[c.photo_path])}" alt="" style="width:54px;height:54px;object-fit:cover;border-radius:8px">`:"—"}</td><td>${t(c.type)}</td><td>${esc(c.name_es)}</td><td>${esc(c.name_en)}</td><td>${btn("editContent",c.id,t("edit"))} ${btn("delContent",c.id,t("delete"),"danger")}</td></tr>`).join("");
+  $("contentEmpty").style.display=S.contents.length?"none":"block";
+  const planCard=(p,items,unit,edit,del)=>{
+    const sum=DAYIDX.map(d=>({d,n:items.filter(i=>i.plan_id===p.id&&i.day_index===d).length})).filter(x=>x.n).map(x=>`${DAYS[lang][x.d-1]}: ${x.n} ${t(unit)}`).join(" · ");
+    return `<article class="card"><div class="row"><strong>${esc(p.name)}</strong><span class="tag">${esc(clientLabel(p.client_id))}</span></div><p class="muted">${esc(pick(p.desc_es,p.desc_en))}</p>${sum?`<p class="muted">${esc(sum)}</p>`:""}<div style="margin-top:10px">${btn(edit,p.id,t("edit"))} ${btn(del,p.id,t("delete"),"danger")}</div></article>`;
+  };
+  $("workoutList").innerHTML=S.plans.length?S.plans.map(p=>planCard(p,S.planItems,"exercisesN","editWorkout","delWorkout")).join(""):`<div class="empty">${t("noPlans")}</div>`;
+  $("mealList").innerHTML=S.meals.length?S.meals.map(p=>planCard(p,S.mealItems,"mealsN","editMeal","delMeal")).join(""):`<div class="empty">${t("noPlans")}</div>`;
+  const cur=$("progressClient").value;
+  $("progressClient").innerHTML=`<option value="">${t("choose")}</option>`+clients.map(c=>`<option value="${esc(c.id)}" ${c.id===cur?"selected":""}>${esc(c.full_name||c.email)}</option>`).join("");
+  renderProgressAdmin();
+  $("settingName").value=S.me.full_name||"";$("defaultLang").value=S.me.lang||"es";
+}
+function progressListHtml(clientId,deletable){
+  const rows=S.progress.filter(p=>p.client_id===clientId);
+  if(!rows.length)return `<div class="empty">${t("noProgress")}</div>`;
+  return rows.map(p=>`<div class="entry"><div><strong>${p.weight_kg!=null?esc(p.weight_kg)+" kg":"—"}</strong> <span class="muted">· ${esc(p.entry_date)}</span>${p.notes?`<div class="muted">${esc(p.notes)}</div>`:""}</div>${deletable?btn("delProgress",p.id,"×","danger"):""}</div>`).join("");
+}
+function renderProgressAdmin(){
+  const cid=$("progressClient").value;
+  $("progressHistory").innerHTML=cid?progressListHtml(cid,true):"";
+}
+
+/* ---------- rendering: client area ---------- */
+function renderClient(){
+  if(!S.me)return;
+  const isAdmin=S.me.role==="admin";
+  $("previewWrap").classList.toggle("hidden",!isAdmin);
+  if(isAdmin){
+    $("previewClient").innerHTML=`<option value="">${t("demo")}</option>`+clientsOnly().map(c=>`<option value="${esc(c.id)}">${esc(c.full_name||c.email)}</option>`).join("");
+    if(![...$("previewClient").options].some(o=>o.value===viewId))viewId="";
+    $("previewClient").value=viewId;
+  }
+  const p=vp();
+  $("clientName").textContent=p?(p.full_name||(p.email||"").split("@")[0]):"";
+  renderHome();renderClientWorkouts();renderClientNutrition();renderClientProfile();renderClientRecipes();
+}
+const emptyMsg=(has,msg)=>`<div class="empty">${has?msg:t("pickPreview")}</div>`;
+
+function renderHome(){
+  const p=vp();
+  if(!p){$("homeGoals").innerHTML=emptyMsg(false,"");return}
+  const hasT=p.target_kcal||p.target_protein||p.target_carbs||p.target_fats;
+  if(!hasT){$("homeGoals").innerHTML=`<div class="empty">${t("noTargetsYet")}</div>`;return}
+  const g=v=>v?`${v} <small>g</small>`:"—";
+  const di=todayIdx();
+  const planIds=new Set(S.meals.filter(m=>m.client_id===viewId).map(m=>m.id));
+  const planned=sumMacros(S.mealItems.filter(i=>planIds.has(i.plan_id)&&i.day_index===di).map(i=>S.contents.find(c=>c.id===i.content_id)).filter(Boolean));
+  const pct=p.target_kcal?Math.min(100,Math.round(planned.kcal/p.target_kcal*100)):0;
+  $("homeGoals").innerHTML=`<div class="grid">
+    <div class="metric"><span>${t("protein")}</span><strong>${g(p.target_protein)}</strong><span>${t("dailyTarget")}</span></div>
+    <div class="metric"><span>${t("carbs")}</span><strong>${g(p.target_carbs)}</strong><span>${t("dailyTarget")}</span></div>
+    <div class="metric"><span>${t("fats")}</span><strong>${g(p.target_fats)}</strong><span>${t("dailyTarget")}</span></div></div>
+    <div class="card" style="margin-top:13px"><div class="row"><h3>${t("energyBalance")}</h3><span class="tag">${t("todayPlanned")}</span></div>
+    <strong style="font-size:25px;display:block;margin-top:12px">${round1(planned.kcal)} <small class="muted">/ ${p.target_kcal?esc(p.target_kcal):"—"} kcal</small></strong>
+    ${p.target_kcal?`<div class="bar"><i style="width:${pct}%"></i></div>`:""}</div>`;
+}
+function renderClientWorkouts(){
+  const plans=S.plans.filter(p=>p.client_id===viewId);
+  if(!plans.length){$("clientWorkoutList").innerHTML=emptyMsg(!!viewId,t("noWorkout"));return}
+  const di=todayIdx();
+  $("clientWorkoutList").innerHTML=plans.map(p=>{
+    const items=S.planItems.filter(i=>i.plan_id===p.id);
+    return `<article class="card"><div class="row"><h3>${esc(p.name)}</h3>${pick(p.desc_es,p.desc_en)?`<span class="tag">${esc(pick(p.desc_es,p.desc_en))}</span>`:""}</div>`+
+    DAYIDX.map(d=>{
+      const its=items.filter(i=>i.day_index===d);
+      return `<div class="day-block ${d===di?"today":""}"><h3>${DAYS[lang][d-1]}${d===di?` · <span class="tag">${t("today")}</span>`:""}</h3>`+
+      (its.map(it=>{
+        const ex=S.contents.find(c=>c.id===it.content_id);if(!ex)return "";
+        return `<div class="client-exercise">${imgTag(ex,82)}<div><strong>${esc(nm(ex))}</strong><p class="muted">${esc(ds(ex))}</p><div class="recipe-meta"><span>${esc(it.sets??"—")} ${t("sets")}</span><span>${esc(it.reps??"—")} ${t("reps")}</span><span>${esc(it.rest??"—")} ${t("rest")}</span></div></div></div>`;
+      }).join("")||`<p class="muted">${t("restDay")}</p>`)+`</div>`;
+    }).join("")+`</article>`;
+  }).join("");
+}
+function renderClientNutrition(){
+  const plans=S.meals.filter(p=>p.client_id===viewId);
+  if(!plans.length){$("clientNutritionList").innerHTML=emptyMsg(!!viewId,t("noMealPlan"));return}
+  const di=todayIdx();
+  $("clientNutritionList").innerHTML=`<p class="muted">${t("nutritionNote")}</p>`+plans.map(p=>{
+    const items=S.mealItems.filter(i=>i.plan_id===p.id);
+    return `<article class="card"><div class="row"><h3>${esc(p.name)}</h3>${pick(p.desc_es,p.desc_en)?`<span class="tag">${esc(pick(p.desc_es,p.desc_en))}</span>`:""}</div>`+
+    DAYIDX.map(d=>{
+      const its=items.filter(i=>i.day_index===d);if(!its.length)return "";
+      const tot=sumMacros(its.map(i=>S.contents.find(c=>c.id===i.content_id)).filter(Boolean));
+      const body=SLOTS.map(s=>{
+        const g=its.filter(i=>i.slot===s);if(!g.length)return "";
+        return `<div class="meal-slot">${t(s)}</div>`+g.map(it=>{
+          const c=S.contents.find(x=>x.id===it.content_id);
+          const title=c?nm(c):(it.label||"");
+          return `<div class="meal-item">${imgTag(c,64)}<div><strong>${esc(title)}</strong>${c&&it.label?`<div class="muted">${esc(it.label)}</div>`:""}${it.amount?`<div class="muted">${esc(it.amount)}</div>`:""}${c?`<div class="recipe-meta">${chips(c)}</div>`:""}</div></div>`;
+        }).join("");
+      }).join("");
+      return `<div class="day-block ${d===di?"today":""}"><h3>${DAYS[lang][d-1]}${d===di?` · <span class="tag">${t("today")}</span>`:""}</h3><div class="recipe-meta"><span style="background:transparent;padding-left:0;color:var(--muted)">${t("dayTotal")}</span>${totalsChips(tot)}</div>${body}</div>`;
+    }).join("")+`</article>`;
+  }).join("");
+}
+function renderClientProfile(){
+  const p=vp();
+  if(!p){$("clientProfileBox").innerHTML=emptyMsg(false,"");return}
+  const goalBlock=(p.goal||p.target_kcal||p.target_protein||p.target_carbs||p.target_fats)?`<div class="card" style="margin:12px 0;background:#111"><div class="eyebrow">${t("coachSets")}</div>${p.goal?`<p style="margin:8px 0">${esc(p.goal)}</p>`:""}<div class="recipe-meta">${chips({kcal:p.target_kcal,protein:p.target_protein,carbs:p.target_carbs,fats:p.target_fats})}</div></div>`:"";
+  $("clientProfileBox").innerHTML=`${goalBlock}
+  <form id="profileForm"><div class="form-grid">${field(t("name"),"full_name",p.full_name||"","text",true)}${select(t("languageLabel"),"lang",langOpts,p.lang)}</div>${field(t("height"),"height_cm",p.height_cm??"","number",false,'step="0.1" min="1" max="299"')}${area(t("prefs"),"preferences",p.preferences)}${area(t("restrictions"),"restrictions",p.restrictions)}<button class="btn primary" type="submit">${t("save")}</button></form>
+  <div class="section-head"><h2>${t("progress")}</h2></div>
+  <form id="progressForm"><div class="form-grid">${field(t("weightKg"),"weight_kg","","number",false,'step="0.1" min="1" max="499"')}${field(t("date"),"entry_date",new Date().toISOString().slice(0,10),"date",true)}</div>${field(t("notes"),"notes","")}<button class="btn primary" type="submit">${t("addEntry")}</button></form>
+  <div style="margin-top:12px">${progressListHtml(viewId,true)}</div>
+  <div class="section-head"><h2>${t("myData")}</h2></div>
+  <button class="btn" id="exportBtn" type="button">${t("downloadData")}</button><p class="muted">${t("deleteHint")}</p>`;
+  $("profileForm").onsubmit=async e=>{
+    e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+    try{
+      await ok(sb.from("profiles").update({full_name:d.full_name.trim(),lang:d.lang,height_cm:num(d.height_cm),preferences:d.preferences||null,restrictions:d.restrictions||null}).eq("id",viewId));
+      if(viewId===S.me.id){lang=d.lang;localStorage.setItem("fwp_lang",lang);tr()}
+      await refresh();toast(t("profileSaved"));
+    }catch(err){fail(err)}
+  };
+  $("progressForm").onsubmit=async e=>{
+    e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+    if(d.weight_kg===""&&!d.notes.trim())return;
+    try{await ok(sb.from("progress_entries").insert({client_id:viewId,entry_date:d.entry_date,weight_kg:num(d.weight_kg),notes:d.notes.trim()||null}));await refresh();toast(t("saved"))}
+    catch(err){fail(err)}
+  };
+  $("exportBtn").onclick=exportMyData;
+}
+function exportMyData(){
+  const id=viewId,pl=S.plans.filter(p=>p.client_id===id),ml=S.meals.filter(p=>p.client_id===id);
+  const data={exported_at:new Date().toISOString(),profile:vp(),progress:S.progress.filter(p=>p.client_id===id),
+    workout_plans:pl.map(p=>({...p,items:S.planItems.filter(i=>i.plan_id===p.id)})),
+    meal_plans:ml.map(p=>({...p,items:S.mealItems.filter(i=>i.plan_id===p.id)})),
+    assigned_recipes:S.assign.filter(a=>a.client_id===id).map(a=>a.content_id)};
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+  a.download="mis-datos-fwp.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function renderClientRecipes(){
+  const ids=new Set(S.assign.filter(a=>a.client_id===viewId).map(a=>a.content_id));
+  const recipes=S.contents.filter(c=>c.type==="recipe"&&ids.has(c.id));
+  let out="";
+  SLOTS.forEach(key=>{
+    const items=recipes.filter(r=>r.meal_category===key);if(!items.length)return;
+    out+=`<div class="recipe-category">${t(key+"P")}</div>`+items.map(r=>`<article class="recipe-card">${imgTag(r,100)}<div><h3>${esc(nm(r))}</h3><div class="recipe-meta">${chips(r)}</div><p class="recipe-details">${esc(pick(r.ingredients_es,r.ingredients_en))}</p><details style="margin-top:8px"><summary class="muted">${t("prep")}</summary><p class="recipe-details">${esc(pick(r.prep_es,r.prep_en)||ds(r))}</p></details></div></article>`).join("");
+  });
+  $("clientRecipeList").innerHTML=out||emptyMsg(!!viewId,t("noRecipes"));
+}
+
+function render(){renderAdmin();renderClient()}
+setInterval(async()=>{if(S.me&&sb){try{await refreshUrls();render()}catch(_){}}},50*60*1000);
+boot();
+</script></body></html>
